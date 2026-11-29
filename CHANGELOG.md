@@ -4,6 +4,11 @@ All notable changes to FloAspectBar-Forever will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.5.2] - 2026-11-29
+
+### Fixed
+- Errors after updating over an older install. WoW Forever kept loading a file left behind by version 1.3.0, so parts of the addon were missing; this version replaces it
+
 ## [1.5.1] - 2026-11-27
 
 ### Changed
