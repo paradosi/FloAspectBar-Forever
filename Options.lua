@@ -105,9 +105,9 @@ function FloAspectBar_InitOptions()
 	local bar = FloAspectBar;
 
 	-- Minimap button. Its settings are per character but not per talent group.
-	FLOASPECTBAR_OPTIONS.minimap = FLOASPECTBAR_OPTIONS.minimap or { angle = MINIMAP_DEFAULT_ANGLE };
+	FLOASPECTBAR_OPTIONS.minimap = FLOASPECTBAR_OPTIONS.minimap or { minimapPos = MINIMAP_DEFAULT_ANGLE };
 	if not minimapButton then
-		minimapButton = FloLib_CreateMinimapButton("FloAspectBarMinimapButton", FLOASPECTBAR_OPTIONS.minimap,
+		minimapButton = FloLib_CreateMinimapButton("FloAspectBar", FLOASPECTBAR_OPTIONS.minimap,
 			ICON, FloAspectBar_OnMinimapClick, MinimapTooltip);
 	end
 
