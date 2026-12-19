@@ -4,7 +4,7 @@ All notable changes to FloAspectBar-Forever will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## [Unreleased]
+## [1.6.0] - 2026-12-19
 
 ### Added
 - Vertical bar: the aspects in a column, top down, instead of a row. Tick "Vertical bar" in the settings, or type `/fab vertical` (`/fab horizontal` goes back). Saved per character, like the scale
