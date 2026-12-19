@@ -22,6 +22,7 @@ Originally created by **Floraline** (MPL 2.0). Maintained for WoW Forever by **p
 - **Show/hide borders** — Toggle bar borders via right-click menu
 - **Per-spell visibility** — Hide aspects you don't use
 - **Scalable** — Adjust bar scale in the settings or via slash command
+- **Vertical or horizontal** — Lay the aspects out in a column, top down, instead of a row (settings, or `/fab vertical`)
 - **Settings panel** — in the same look as the other WoW Forever addons (navy, gold, two columns). Esc > Options > AddOns > FloAspectBar Forever, or **Options...** in the bar's right-click menu
 - **Minimap button** — Left-click for settings, right-click to lock/unlock the bar, drag to move it; can be turned off (WoW Forever also lists the addon in the addon compartment)
 
@@ -50,6 +51,7 @@ header, and its **Help and bug reports** button opens this repository's address,
 | `/fab unlock` | Unlock bar (drag to move) |
 | `/fab auto` | Automatic positioning above action bars |
 | `/fab scale <num>` | Set bar scale (e.g. `/fab scale 1.5`) |
+| `/fab vertical` / `/fab horizontal` | Aspects in a column or a row |
 | `/fab borders` | Show borders |
 | `/fab noborders` | Hide borders |
 | `/fab show` | Bring back aspects hidden from the bar's right-click menu |

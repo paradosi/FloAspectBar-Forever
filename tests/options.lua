@@ -178,6 +178,7 @@ function FloLib_ToggleSpell(_, bar, i)
     bar.settings.hiddenSpells[i] = not bar.settings.hiddenSpells[i] or nil
     Record("ToggleSpell")(i)
 end
+FloLib_Setup = Record("Setup")
 FloLib_ResetAddon = Record("ResetAddon")
 FloLib_CreateMinimapButton = function() return NewWidget("Button") end
 FloLib_UpdateMinimapButton = Record("UpdateMinimap")
@@ -234,6 +235,15 @@ state.combat = false
 
 checks["Show borders"]:Click()
 check(Last()[1] == "SetBorders" and Last()[2] == false, "unticking borders calls SetBorders(false)")
+check(checks["Vertical bar"] and not checks["Vertical bar"].checked, "vertical bar shown as off")
+checks["Vertical bar"]:Click()
+check(Last()[1] == "Setup" and FloAspectBar.globalSettings.vertical == true, "ticking vertical saves it and lays the bar out again")
+state.combat = true
+checks["Vertical bar"]:Click()
+check(FloAspectBar.globalSettings.vertical == true and checks["Vertical bar"].checked, "in combat vertical can't change, the tick comes back")
+state.combat = false
+checks["Vertical bar"]:Click()
+check(FloAspectBar.globalSettings.vertical == nil, "unticking puts the bar back in a row")
 checks["Aspect of the Hawk"]:Click()
 check(Last()[1] == "ToggleSpell" and Last()[2] == 2 and FloAspectBar.settings.hiddenSpells[2], "unticking an aspect hides it")
 checks["Show minimap button"]:Click()

@@ -162,13 +162,15 @@ function FloAspectBar_ReadCmd(line)
 
 	local cmd, var = strsplit(' ', line or "");
 
-	if InCombatLockdown() and (cmd == "scale" or cmd == "lock" or cmd == "unlock" or cmd == "auto" or cmd == "show") then
+	if InCombatLockdown() and (cmd == "scale" or cmd == "lock" or cmd == "unlock" or cmd == "auto" or cmd == "show" or cmd == "vertical" or cmd == "horizontal") then
 		-- moving or scaling the bar moves its secure buttons: blocked in combat
 		DEFAULT_CHAT_FRAME:AddMessage("FloAspectBar: "..(ERR_NOT_IN_COMBAT or "You can't do that while in combat"));
 	elseif cmd == "scale" and tonumber(var) then
 		FloAspectBar_SetScale(var);
 	elseif cmd == "lock" or cmd == "unlock" or cmd == "auto" then
 		FloAspectBar_SetPosition(nil, FloAspectBar, cmd);
+	elseif cmd == "vertical" or cmd == "horizontal" then
+		FloAspectBar_SetVertical(cmd == "vertical");
 	elseif cmd == "borders" then
 		FloAspectBar_SetBorders(nil, true);
 	elseif cmd == "noborders" then
@@ -191,6 +193,7 @@ function FloAspectBar_ReadCmd(line)
 		DEFAULT_CHAT_FRAME:AddMessage( "/fab lock|unlock : lock/unlock position" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/fab borders|noborders : show/hide borders" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/fab auto : Automatic positioning" );
+		DEFAULT_CHAT_FRAME:AddMessage( "/fab vertical|horizontal : Buttons in a column or a row" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/fab scale <num> : Set scale" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/fab show : Bring back aspects hidden from the bar" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/fab status : What the bar shows and where it is" );
@@ -282,7 +285,8 @@ function FloAspectBar_PrintStatus()
 		DEFAULT_CHAT_FRAME:AddMessage("|cffd78900FloAspectBar|r "..msg);
 	end
 
-	say("v"..VERSION..", position "..tostring(settings.position)..", scale "..tostring(ACTIVE_OPTIONS.scale));
+	say("v"..VERSION..", position "..tostring(settings.position)..", scale "..tostring(ACTIVE_OPTIONS.scale)
+		..", "..(ACTIVE_OPTIONS.vertical and "vertical" or "horizontal"));
 
 	local onBar, onBarNames = {}, {};
 	for i = 1, #bar.spells do

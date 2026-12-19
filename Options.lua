@@ -91,6 +91,18 @@ local function MinimapTooltip(tooltip)
 	tooltip:AddLine("Drag: move this button", 1, 1, 1);
 end
 
+-- Vertical bar: the buttons in a column, top down (FloLib 1.57). Saved per
+-- talent group, like the scale.
+function FloAspectBar_SetVertical(on)
+
+	if not NotInCombat() or not FloAspectBar.globalSettings then
+		return;
+	end
+	FloAspectBar.globalSettings.vertical = on or nil;
+	FloLib_Setup(FloAspectBar);
+	Say("bar "..(on and "vertical" or "horizontal"));
+end
+
 function FloAspectBar_SetMinimapButton(show)
 
 	FLOASPECTBAR_OPTIONS.minimap.hide = (not show) or nil;
@@ -157,7 +169,12 @@ function FloAspectBar_InitOptions()
 		FloAspectBar_SetBorders(nil, value);
 		Sync();
 	end;
-	local minimap = W.Check(host, borders, -6, "Show minimap button");
+	local vertical = W.Check(host, borders, -6, "Vertical bar");
+	vertical.onChange = function(value)
+		FloAspectBar_SetVertical(value);
+		Sync();
+	end;
+	local minimap = W.Check(host, vertical, -6, "Show minimap button");
 	minimap.onChange = function(value)
 		FloAspectBar_SetMinimapButton(value);
 	end;
@@ -228,6 +245,7 @@ function FloAspectBar_InitOptions()
 		position:Set(bar.settings.position);
 		scale:SetValue(math.floor(bar.globalSettings.scale * 100 + 0.5));
 		borders:SetChecked(bar.globalSettings.borders);
+		vertical:SetChecked(bar.globalSettings.vertical);
 		minimap:SetChecked(not FLOASPECTBAR_OPTIONS.minimap.hide);
 		for i, check in pairs(aspectChecks) do
 			check:SetChecked(not bar.settings.hiddenSpells[i]);
