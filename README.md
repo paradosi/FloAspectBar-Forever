@@ -30,7 +30,11 @@ Originally created by **Floraline** (MPL 2.0). Maintained for WoW Forever by **p
 
 ![Aspect Bar Tooltip](https://raw.githubusercontent.com/paradosi/FloAspectBar-Forever/main/media/screenshots/aspect-bar-tooltip.png)
 
-![Aspect Bar Options](https://raw.githubusercontent.com/paradosi/FloAspectBar-Forever/main/media/screenshots/aspect-bar-options.png)
+### Settings
+<img src="https://raw.githubusercontent.com/paradosi/FloAspectBar-Forever/main/media/screenshots/settings.png" width="560" alt="The FloAspectBar settings panel">
+
+### Context Menu
+![Context Menu](https://raw.githubusercontent.com/paradosi/FloAspectBar-Forever/main/media/screenshots/aspect-bar-options.png)
 
 ![Aspect Bar Color Picker](https://raw.githubusercontent.com/paradosi/FloAspectBar-Forever/main/media/screenshots/aspect-bar-colorpicker.png)
 
