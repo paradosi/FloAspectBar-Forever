@@ -29,6 +29,7 @@ Monkey, Hawk, Cheetah, Beast, Pack and Wild as clickable buttons with cooldowns 
 | `/fab` | Help, the version and the GitHub link |
 | `/fab options` | Open the settings panel |
 | `/fab minimap` | Show or hide the minimap button |
+| `/fab tooltips` | Show or hide the tooltips on the bar |
 | `/fab lock` / `/fab unlock` | Lock the bar, or unlock it to drag |
 | `/fab auto` | Place it automatically above your action bars |
 | `/fab scale <num>` | Set the scale, e.g. `/fab scale 1.5` |

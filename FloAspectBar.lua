@@ -10,7 +10,7 @@
 -- both .toc files on every release. It silently drifted to 1.1.0 while the
 -- TOCs said 1.2.0, so the addon announced the wrong version for two releases.
 -- FloTotemBar has the same hand-maintained string; check both.
-local VERSION = "1.6.0"
+local VERSION = "1.7.0"
 
 -------------------------------------------------------------------------------
 -- Variables
@@ -181,6 +181,8 @@ function FloAspectBar_ReadCmd(line)
 		FloAspectBar_PrintStatus();
 	elseif cmd == "options" or cmd == "config" then
 		FloAspectBar_OpenOptions();
+	elseif cmd == "tooltips" then
+		FloAspectBar_SetTooltips(ACTIVE_OPTIONS.hideTooltips);
 	elseif cmd == "minimap" then
 		FloAspectBar_SetMinimapButton(FLOASPECTBAR_OPTIONS.minimap.hide);
 		DEFAULT_CHAT_FRAME:AddMessage("FloAspectBar: minimap button "..(FLOASPECTBAR_OPTIONS.minimap.hide and "hidden" or "shown"));
@@ -190,6 +192,7 @@ function FloAspectBar_ReadCmd(line)
 		DEFAULT_CHAT_FRAME:AddMessage( "FloAspectBar usage :" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/fab options : Open the settings (Esc > Options > AddOns)" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/fab minimap : Show/hide the minimap button" );
+		DEFAULT_CHAT_FRAME:AddMessage( "/fab tooltips : Show/hide the tooltips on the bar" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/fab lock|unlock : lock/unlock position" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/fab borders|noborders : show/hide borders" );
 		DEFAULT_CHAT_FRAME:AddMessage( "/fab auto : Automatic positioning" );

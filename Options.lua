@@ -103,6 +103,21 @@ function FloAspectBar_SetVertical(on)
 	Say("bar "..(on and "vertical" or "horizontal"));
 end
 
+-- Tooltips on the bar: the aspect's on a button and the time left on a countdown
+-- (FloLib 1.58). Nothing secure is touched, so this works in combat. Saved per
+-- talent group, like the scale.
+function FloAspectBar_SetTooltips(show)
+
+	if not FloAspectBar.globalSettings then
+		return;
+	end
+	FloAspectBar.globalSettings.hideTooltips = (not show) or nil;
+	if not show then
+		GameTooltip:Hide();  -- one may be up, when typed while hovering
+	end
+	Say("tooltips "..(show and "shown" or "hidden"));
+end
+
 function FloAspectBar_SetMinimapButton(show)
 
 	FLOASPECTBAR_OPTIONS.minimap.hide = (not show) or nil;
@@ -174,7 +189,11 @@ function FloAspectBar_InitOptions()
 		FloAspectBar_SetVertical(value);
 		Sync();
 	end;
-	local minimap = W.Check(host, vertical, -6, "Show minimap button");
+	local tooltips = W.Check(host, vertical, -6, "Show tooltips");
+	tooltips.onChange = function(value)
+		FloAspectBar_SetTooltips(value);
+	end;
+	local minimap = W.Check(host, tooltips, -6, "Show minimap button");
 	minimap.onChange = function(value)
 		FloAspectBar_SetMinimapButton(value);
 	end;
@@ -246,6 +265,7 @@ function FloAspectBar_InitOptions()
 		scale:SetValue(math.floor(bar.globalSettings.scale * 100 + 0.5));
 		borders:SetChecked(bar.globalSettings.borders);
 		vertical:SetChecked(bar.globalSettings.vertical);
+		tooltips:SetChecked(not bar.globalSettings.hideTooltips);
 		minimap:SetChecked(not FLOASPECTBAR_OPTIONS.minimap.hide);
 		for i, check in pairs(aspectChecks) do
 			check:SetChecked(not bar.settings.hiddenSpells[i]);

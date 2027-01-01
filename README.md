@@ -14,7 +14,7 @@ Originally created by **Floraline** (MPL 2.0). Maintained for WoW Forever by **p
 
 - **Hunter Aspects** — Monkey, Hawk, Cheetah, Beast, Pack, Wild
 - **Click to cast** — Left-click any aspect to activate it
-- **Tooltip support** — Hover for full spell details
+- **Tooltips** — Hover for full spell details; can be turned off (settings, or `/fab tooltips`)
 - **Keybinding support** — Uses WoW's Shapeshifting keybindings (Key Bindings > Action Bar > Shapeshifting)
 - **Drag to reorder** — Drag spells on/off the bar to customize button order
 - **Position modes** — Automatic, locked, or unlocked (drag to move)
@@ -51,6 +51,7 @@ header, and its **Help and bug reports** button opens this repository's address,
 | `/fab` | Show help |
 | `/fab options` | Open the settings panel |
 | `/fab minimap` | Show or hide the minimap button |
+| `/fab tooltips` | Show or hide the tooltips on the bar |
 | `/fab lock` | Lock bar position |
 | `/fab unlock` | Unlock bar (drag to move) |
 | `/fab auto` | Automatic positioning above action bars |

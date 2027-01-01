@@ -244,6 +244,11 @@ check(FloAspectBar.globalSettings.vertical == true and checks["Vertical bar"].ch
 state.combat = false
 checks["Vertical bar"]:Click()
 check(FloAspectBar.globalSettings.vertical == nil, "unticking puts the bar back in a row")
+check(checks["Show tooltips"].checked, "tooltips start on")
+checks["Show tooltips"]:Click()
+check(FloAspectBar.globalSettings.hideTooltips == true, "unticking turns the tooltips off")
+checks["Show tooltips"]:Click()
+check(FloAspectBar.globalSettings.hideTooltips == nil, "and back on")
 checks["Aspect of the Hawk"]:Click()
 check(Last()[1] == "ToggleSpell" and Last()[2] == 2 and FloAspectBar.settings.hiddenSpells[2], "unticking an aspect hides it")
 checks["Show minimap button"]:Click()
@@ -260,6 +265,26 @@ check(Last()[1] == "ToggleSpell" and Last()[2] == 4, "the aspect after it still 
 buttons["HELP AND BUG REPORTS"]:Click()
 local dialog = FloAspectBarCopyDialog
 check(dialog and dialog.shown and dialog.box.text == "https://github.com/paradosi/FloAspectBar-Forever", "help opens the link")
+
+---- Tooltips off: FloLib's own functions, cut from the real file
+
+do
+    local src = io.open("FloLib.lua"):read("*a"):gsub("\r\n", "\n")
+    local code = src:match("(\tfunction FloLib_TooltipsHidden.-\n\tend\n)") .. src:match("(\tfunction FloLib_Button_SetTooltip.-\n\tend\n)")
+    assert(loadstring(code))()
+    local shown
+    GetCVar = function() return "0" end
+    FloLib_GetMaxRankId = function(s) return s.id end
+    GameTooltip.SetSpellByID = function(_, id) shown = id end
+    local parent = { globalSettings = {}, settings = { position = "lock" }, spells = { { id = 77 } } }
+    local button = { GetParent = function() return parent end, GetID = function() return 1 end }
+    FloLib_Button_SetTooltip(button)
+    check(shown == 77, "tooltips on by default: hovering shows the spell")
+    shown = nil
+    parent.globalSettings.hideTooltips = true
+    FloLib_Button_SetTooltip(button)
+    check(shown == nil and FloLib_TooltipsHidden(button), "tooltips off: hovering shows nothing")
+end
 
 print(failures == 0 and "\nall passed" or ("\n" .. failures .. " failed"))
 os.exit(failures == 0 and 0 or 1)
